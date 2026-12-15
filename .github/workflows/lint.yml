@@ -31,6 +31,7 @@ jobs:
           - {board: bearkey-bq3588c, profile: emmc}
           - {board: firefly-itx-3588j, profile: emmc}
           - {board: seavo-cb-a01-a, profile: emmc}
+          - {board: ctf3588, profile: emmc}
     steps:
       - uses: actions/checkout@v4
         with:
