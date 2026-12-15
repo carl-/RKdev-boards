@@ -41,7 +41,7 @@
       "system": {"offset": 268435456, "label": "CB_A01_A_SYS"},
       "boot_order": ["usb", "sd", "nvme", "emmc"],
       "recovery_args": "console=ttyS2,1500000n8 consoleblank=0 earlycon=uart8250,mmio32,0xfeb50000 loglevel=5 cma=128M",
-      "key": {"type": "adc", "action": "maskrom", "channel": 1, "minimum": 0, "maximum": 128, "samples": 5, "delay_ms": 20},
+      "key": {"type": "adc", "action": "host-or-recovery", "channel": 1, "minimum": 0, "maximum": 128, "samples": 5, "delay_ms": 20, "usb_node": "/usb@fc000000", "wait_ms": 2500},
       "firmware": {
         "rtw88/rtw8821c_fw.bin": {
           "url": "https://raw.githubusercontent.com/armbian/firmware/db8cc456dad5ad511b04f8a5130acda392cad20b/rtw88/rtw8821c_fw.bin",
