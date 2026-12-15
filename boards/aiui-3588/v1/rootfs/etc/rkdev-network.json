@@ -6,7 +6,7 @@
   "defaults": {
     "wan": {"port": "eth0", "mode": "dhcp", "address": "", "gateway": "", "dns": []},
     "lan": {"ports": [], "address": "192.168.88.1/24", "dhcp": true, "start": "192.168.88.100", "end": "192.168.88.200", "nat": true},
-    "wifi": {"mode": "ap", "ssid": "lunzn-aiui", "band": "2.4", "channel": 6, "password": "12345678"}
+    "wifi": {"mode": "ap", "ssid": "iflytek-aiui", "band": "2.4", "channel": 6, "password": "12345678"}
   },
   "station": false,
   "ap_bands": ["2.4"],

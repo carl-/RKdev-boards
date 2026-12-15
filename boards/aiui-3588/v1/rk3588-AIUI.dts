@@ -2,7 +2,7 @@
 /dts-v1/;
 
 / {
-	compatible = "lunzn,aiui", "rockchip,rk3588";
+	compatible = "iflytek,aiui", "rockchip,rk3588";
 	interrupt-parent = <0x1>;
 	#address-cells = <0x2>;
 	#size-cells = <0x2>;

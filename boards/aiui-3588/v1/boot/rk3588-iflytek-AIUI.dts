@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 /*
- * Board wiring translated from the factory LUNZN AIUI Android runtime DTB.
+ * Board wiring translated from the factory iflytek AIUI Android runtime DTB.
  * Boot-stage devices only; the OS loads its own complete board DTB.
  */
 /dts-v1/;
@@ -12,7 +12,7 @@
 
 / {
 	model = "rk3588 AIUI";
-	compatible = "lunzn,aiui", "rockchip,rk3588";
+	compatible = "iflytek,aiui", "rockchip,rk3588";
 
 	aliases {
 		ethernet0 = &gmac0;

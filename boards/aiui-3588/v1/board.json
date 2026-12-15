@@ -2,9 +2,9 @@
   "schema": 1,
   "board_id": "aiui",
   "revision": "v1",
-  "name": "LUNZN RK3588 AIUI",
+  "name": "iflytek RK3588 AIUI",
   "soc": "rk3588",
-  "compatible": "lunzn,aiui",
+  "compatible": "iflytek,aiui",
   "default_profile": "emmc",
   "firmware": {
     "ddr": {
@@ -20,7 +20,7 @@
     "emmc": {
       "uboot": {
         "config": "uboot.config",
-        "dts": "boot/rk3588-lunzn-AIUI.dts",
+        "dts": "boot/rk3588-iflytek-AIUI.dts",
         "overlay": "uboot-overlay"
       },
       "linux": {
@@ -52,12 +52,12 @@
       "recovery": {
         "offset": 33554432,
         "length": 234863616,
-        "label": "LUNZN_RECOVERY",
+        "label": "IFLYTEK_RECOVERY",
         "partition": 1
       },
       "system": {
         "offset": 268435456,
-        "label": "LUNZN_SYSTEM"
+        "label": "IFLYTEK_SYSTEM"
       },
       "boot_order": [
         "usb",
