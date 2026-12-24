@@ -15,6 +15,9 @@ Rkdevtool
 | 1    | √    |      | 0xFFFFFFFF | Loader   | rk3588_spl_loader_v1.21.114_only-spi.bin |
 | 2    | √    |      | 0x00000000 | ubootimg | bdy-g98-v1-spi-12.24-r2.img              |
 
+按上面的内容设置瑞芯微开发工具，其余文件不勾选。
+点击执行即可
+
 ## 上游Repo介绍
 RKdev 的 Rockchip 板包和固件发布仓库。每个板包定义对应主板的设备树、启动介质、外设配置和镜像布局。主线 U-Boot、恢复网页和镜像构建工具来自 [RKdev](https://github.com/dqsq2e2/RKdev)。
 
