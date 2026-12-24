@@ -8,16 +8,9 @@ on:
         description: 要构建的板型
         type: choice
         required: true
+        default: bdy-g98
         options:
           - bdy-g98
-          - phx-r3588
-          - 9tripod-i3588
-          - aiui-3588
-          - aiot-3588a2
-          - bearkey-bq3588c
-          - firefly-itx-3588j
-          - seavo-cb-a01-a
-          - ctf3588
       profile:
         description: 启动介质（default 使用板包默认值）
         type: choice
@@ -42,7 +35,7 @@ permissions:
 jobs:
   build:
     name: 构建 ${{ inputs.board }}
-    runs-on: ${{ inputs.board == 'bearkey-bq3588c' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 80
     env:
       RKDEV_BOARD: ${{ inputs.board }}
@@ -83,21 +76,14 @@ jobs:
         with:
           go-version-file: .rkdev/recovery/app/go.mod
           cache-dependency-path: .rkdev/recovery/app/go.sum
-      - uses: docker/setup-qemu-action@v3
-        if: inputs.board == 'bearkey-bq3588c'
-        with:
-          platforms: arm64
       - name: Install build tools
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential git curl bc bison flex \
             libssl-dev libgnutls28-dev libelf-dev libncurses-dev pkg-config \
-            device-tree-compiler python3-dev python3-pyelftools python3-setuptools swig \
+            device-tree-compiler python3 python3-dev python3-pyelftools python3-setuptools swig \
             u-boot-tools gdisk util-linux e2fsprogs cpio pigz xz-utils lz4 kmod zstd rsync
-          if [[ "$RKDEV_BOARD" == bearkey-bq3588c ]]; then
-            sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu
-          fi
       - name: Build U-Boot and recovery image
         id: image
         env:
@@ -109,13 +95,9 @@ jobs:
           version=$RKDEV_VERSION
           git check-ref-format "refs/tags/$RKDEV_BOARD-$RKDEV_PROFILE-v$version"
           board="boards/$RKDEV_BOARD/v1"
-          cross=
-          if [[ "$RKDEV_BOARD" == bearkey-bq3588c ]]; then
-            cross=aarch64-linux-gnu-
-          fi
           mkdir -p out
           sudo env "PATH=$PATH" "RKDEV_BUILD_DATE=$RKDEV_BUILD_DATE" python3 -u .rkdev/tools/rkdev.py build --locked \
-            --board "$board" --profile "$RKDEV_PROFILE" --version "$version" --cross-compile="$cross" \
+            --board "$board" --profile "$RKDEV_PROFILE" --version "$version" --cross-compile="" \
             --firmware-dir "$RUNNER_TEMP/firmware" --jobs "$(nproc)" --out out \
             2>&1 | tee out/build.log
           board_id=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["board_id"])' "$board/board.json")
