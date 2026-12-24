@@ -483,7 +483,8 @@
                 status = "okay";
                 u-boot,dm-spl;
                 compatible = "jedec,spi-nor";
-                label = "sfc_nor";
+                /* Linux MTD 名称优先取自 label，需与 board.json 的 mtd_name 一致 */
+                label = "spi5.0";
                 reg = <0x00>;
                 spi-tx-bus-width = <0x01>;
                 spi-rx-bus-width = <0x04>;
