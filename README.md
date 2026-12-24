@@ -7,6 +7,14 @@
 - **SPI NOR MTD 名称对齐**：Linux 设备树将 SPI NOR 的 `label` 改为 `spi5.0`，与 `board.json` 的 `mtd_name` 一致；`rk3588-bdy-g98-only-spi.dts` 添加 `spi5 = &sfc` alias。
 - **U-Boot 的 USB 供电与 SATA 使能**：`vbus5v0_usb`、`vcc5v0_otg` 设为 `regulator-boot-on` / `regulator-always-on`；新增 `sata_pm_reset` 调节器（GPIO0_D5 的 SATA 使能/复位脚），并在 U-Boot `rk_board_late_init()` 中于 SCSI 扫描前将其拉高。
 
+## 刷入方法
+Rkdevtool
+
+| #    |      | 存储 | 地址       | 名字     | 路径                                     |
+| ---- | ---- | ---- | ---------- | -------- | ---------------------------------------- |
+| 1    | √    |      | 0xFFFFFFFF | Loader   | rk3588_spl_loader_v1.21.114_only-spi.bin |
+| 2    | √    |      | 0x00000000 | ubootimg | bdy-g98-v1-spi-12.24-r2.img              |
+
 RKdev 的 Rockchip 板包和固件发布仓库。每个板包定义对应主板的设备树、启动介质、外设配置和镜像布局。主线 U-Boot、恢复网页和镜像构建工具来自 [RKdev](https://github.com/dqsq2e2/RKdev)。
 
 | 主板 | 板包 | 启动介质 |
@@ -23,7 +31,7 @@ RKdev 的 Rockchip 板包和固件发布仓库。每个板包定义对应主板�
 
 ## 下载固件
 
-在 [Releases](https://github.com/dqsq2e2/RKdev-boards/releases) 按板型和启动介质下载固件 ZIP。解压后得到完整镜像 `.img` 和配套升级清单 `.json`。镜像包含主线 U-Boot 和 RKdev 恢复系统。发布页也提供独立的 U-Boot 和 `SHA256SUMS`。
+在 [Releases](https://github.com/carl-/RKdev-boards/releases) 按板型和启动介质下载固件 ZIP。解压后得到完整镜像 `.img` 和配套升级清单 `.json`。镜像包含主线 U-Boot 和 RKdev 恢复系统。发布页也提供独立的 U-Boot 和 `SHA256SUMS`。
 
 BDY-G98 的 SPI NOR 和 eMMC 共用引脚，请选择与硬件装配相符的版本。
 
