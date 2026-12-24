@@ -2,6 +2,13 @@
 
 > 本仓库是 [dqsq2e2/RKdev-boards](https://github.com/dqsq2e2/RKdev-boards) 的 fork，目前主要用于 **BDY G98** 的板包与镜像（SPI NOR / eMMC，见 [`bdy-g98`](boards/bdy-g98/v1)）。其余板型板包来自上游仓库。
 
+## 本 fork 的改进
+
+- **SPI NOR MTD 名称对齐**：Linux 设备树将 SPI NOR 的 `label` 改为 `spi5.0`，与 `board.json` 的 `mtd_name` 一致；`rk3588-bdy-g98-only-spi.dts` 添加 `spi5 = &sfc` alias。
+- **U-Boot 的 USB 供电与 SATA 使能**：`vbus5v0_usb`、`vcc5v0_otg` 设为 `regulator-boot-on` / `regulator-always-on`；新增 `sata_pm_reset` 调节器（GPIO0_D5 的 SATA 使能/复位脚），并在 U-Boot `rk_board_late_init()` 中于 SCSI 扫描前将其拉高。
+- **DDR 固件直链**：`board.json` 的 `firmware.ddr` 改为直接 URL，固件自托管于 `boards/bdy-g98/v1/firmware/`，`bdy-g98` 构建不再依赖外部 `RKDEV_FIRMWARE_BUNDLE_URL` secret。
+- **CI 仅构建 BDY G98**：构建工作流的板型选项与 lint 矩阵只保留 `bdy-g98`（SPI / eMMC），统一在 `ubuntu-24.04-arm` 上使用本机工具链；`.github/actions/checkout-rkdev` 检出 `carl-/RKdev` 的对应版本。
+
 RKdev 的 Rockchip 板包和固件发布仓库。每个板包定义对应主板的设备树、启动介质、外设配置和镜像布局。主线 U-Boot、恢复网页和镜像构建工具来自 [RKdev](https://github.com/dqsq2e2/RKdev)。
 
 | 主板 | 板包 | 启动介质 |
