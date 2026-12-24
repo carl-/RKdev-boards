@@ -5,3 +5,5 @@ __pycache__/
 *.bin
 *.elf
 *.dtb
+# BDY G98 板包自托管的 DDR 固件
+!boards/bdy-g98/v1/firmware/*.bin
