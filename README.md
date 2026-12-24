@@ -1,5 +1,7 @@
 # RKdev-boards
 
+> 本仓库是 [dqsq2e2/RKdev-boards](https://github.com/dqsq2e2/RKdev-boards) 的 fork，目前主要用于 **BDY G98** 的板包与镜像（SPI NOR / eMMC，见 [`bdy-g98`](boards/bdy-g98/v1)）。其余板型板包来自上游仓库。
+
 RKdev 的 Rockchip 板包和固件发布仓库。每个板包定义对应主板的设备树、启动介质、外设配置和镜像布局。主线 U-Boot、恢复网页和镜像构建工具来自 [RKdev](https://github.com/dqsq2e2/RKdev)。
 
 | 主板 | 板包 | 启动介质 |
